@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMFI Portfolio Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">AMFI NAV Portfolio Tracker</p>
+        <h1>Track your mutual fund holdings with live or uploaded NAV data.</h1>
+        <p class="hero-text">
+          Search a scheme, enter your units, and the app calculates your current portfolio value using the AMFI NAV feed format.
+        </p>
+      </div>
+
+      <div class="hero-card">
+        <p class="card-label">Portfolio Value</p>
+        <p class="card-value" id="portfolio-value">Rs 0.00</p>
+        <div class="meta-grid">
+          <div>
+            <p class="meta-label">Holdings</p>
+            <p class="meta-value" id="holding-count">0</p>
+          </div>
+          <div>
+            <p class="meta-label">Latest NAV Date</p>
+            <p class="meta-value" id="latest-nav-date">Not loaded</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-grid">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="section-kicker">1. Load NAV Data</p>
+            <h2>Choose how you want to load AMFI data</h2>
+          </div>
+          <span class="status-pill" id="data-status">No NAV data loaded</span>
+        </div>
+
+        <div class="data-actions">
+          <button id="load-live-btn" class="primary-btn" type="button">Try Live AMFI URL</button>
+          <label class="secondary-btn file-input-label" for="nav-file-input">Upload NAVAll.txt</label>
+          <input id="nav-file-input" type="file" accept=".txt,text/plain">
+          <button id="load-sample-btn" class="ghost-btn" type="button">Load Included Sample</button>
+        </div>
+
+        <p class="supporting-text" id="data-message">
+          If the live AMFI URL blocks cross-origin requests in the browser, upload a downloaded <code>NAVAll.txt</code> file or use the included sample data.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="section-kicker">2. Add Holding</p>
+            <h2>Select a fund and enter units</h2>
+          </div>
+        </div>
+
+        <form id="holding-form" class="holding-form" autocomplete="off">
+          <div class="input-block search-block">
+            <label for="scheme-search">Fund name</label>
+            <input id="scheme-search" name="scheme-search" type="text" placeholder="Start typing a scheme name" required>
+            <div id="scheme-results" class="search-results" hidden></div>
+          </div>
+
+          <div class="input-block">
+            <label for="units-input">Units</label>
+            <input id="units-input" name="units" type="number" min="0" step="0.0001" placeholder="0.0000" required>
+          </div>
+
+          <div class="input-block">
+            <label for="cost-input">Average cost per unit (optional)</label>
+            <input id="cost-input" name="cost" type="number" min="0" step="0.0001" placeholder="Optional">
+          </div>
+
+          <button class="primary-btn" type="submit">Add to Portfolio</button>
+        </form>
+      </section>
+
+      <section class="panel full-width">
+        <div class="panel-header">
+          <div>
+            <p class="section-kicker">3. Review Portfolio</p>
+            <h2>Your holdings</h2>
+          </div>
+          <button id="clear-portfolio-btn" class="ghost-btn" type="button">Clear Portfolio</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scheme</th>
+                <th>Units</th>
+                <th>NAV</th>
+                <th>Value</th>
+                <th>Cost Value</th>
+                <th>Gain/Loss</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="holdings-body">
+              <tr class="empty-row">
+                <td colspan="7">Load NAV data and add a holding to start tracking your portfolio.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
