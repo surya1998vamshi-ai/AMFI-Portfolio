@@ -1,4 +1,4 @@
-const LIVE_NAV_URL = "https://portal.amfiindia.com/spages/NAVAll.txt";
+const LIVE_NAV_URL = "/api/nav";
 const SAMPLE_NAV_URL = "./data/nav-sample.txt";
 const STORAGE_KEY = "amfi-portfolio-tracker-holdings-v1";
 

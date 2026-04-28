@@ -1,0 +1,6 @@
+Open Ended Schemes(Debt Scheme - Banking and PSU Fund)
+Scheme Code;ISIN Div Payout/ ISIN Growth;ISIN Div Reinvestment;Scheme Name;Net Asset Value;Repurchase Price;Sale Price;Date
+120503;INF209K01UN8;INF209K01UM0;Aditya Birla Sun Life Banking & PSU Debt Fund - DIRECT - Growth;437.8500;;;25-Apr-2026
+120586;INF846K01P67;INF846K01P75;Axis Banking & PSU Debt Fund - Direct Plan - Growth;2810.4600;;;25-Apr-2026
+125497;INF200K01YZ4;INF200K01ZA8;SBI Banking and PSU Fund - Direct Plan - Growth;3912.2016;;;25-Apr-2026
+120828;INF247L01BK4;INF247L01BJ6;Mirae Asset Banking and PSU Debt Fund - Direct Plan Growth;2335.1190;;;25-Apr-2026

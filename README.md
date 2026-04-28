@@ -1,39 +1,59 @@
 # AMFI Portfolio Tracker
 
-This is a GitHub-friendly static frontend app that helps you calculate the current value of your mutual fund portfolio using AMFI NAV data in the `NAVAll.txt` format.
+AMFI Portfolio Tracker is a lightweight web app to track mutual fund holdings using the AMFI `NAVAll.txt` feed format.
 
-## What it does
+## What was fixed
 
-- Loads NAV data from the AMFI feed format
-- Lets you search schemes by fund name
-- Stores your holdings in browser local storage
-- Calculates current value using entered units
-- Optionally tracks gain/loss if you enter average cost per unit
+This repository originally contained only static frontend files. That setup had two deployment issues:
 
-## Files
+1. **No app server for Railway** (Railway needs a start command and process to run).
+2. **Live AMFI fetch relied on browser CORS behavior**, which can fail depending on host/browser settings.
+
+The project is now Railway-ready with a Node.js server that:
+
+- Serves the frontend files.
+- Proxies AMFI NAV data through `/api/nav` to avoid browser CORS issues.
+- Exposes a simple health endpoint at `/api/health`.
+
+## Project structure
 
 - `index.html` - app structure
 - `styles.css` - UI styling
-- `app.js` - NAV parser, portfolio logic, and local storage
-- `data/nav-sample.txt` - sample AMFI-format data for quick testing
+- `app.js` - NAV parser, portfolio logic, local storage
+- `server.js` - Node.js HTTP server + AMFI proxy + static hosting
+- `data/nav-sample.txt` - included AMFI-format sample for fallback testing
+- `package.json` - Node scripts and dependencies for deployment
 
-## How to use locally
+## Run locally
 
-1. Open `index.html` in a browser.
-2. Click `Try Live AMFI URL` to attempt loading data directly from AMFI.
-3. If the browser blocks the AMFI request, download `NAVAll.txt` from:
-   `https://portal.amfiindia.com/spages/NAVAll.txt`
-4. Click `Upload NAVAll.txt` and select the downloaded file.
-5. Search for a fund, enter units, and add the holding.
+### Prerequisites
 
-## GitHub upload
+- Node.js 20+
 
-You can upload this folder directly to a GitHub repository.
+### Start
 
-### GitHub Pages note
+```bash
+npm install
+npm start
+```
 
-Because this is a static frontend, direct browser requests to the AMFI URL may be blocked by CORS on some hosts or browsers. The app already supports manual upload of the downloaded `NAVAll.txt` file, which is the safest option for GitHub Pages.
+Open `http://localhost:3000`.
 
-## Suggested next improvement
+## Deploy to Railway
 
-If you want fully automatic live NAV refresh after deploying to GitHub, the next step would be to add a small backend or serverless function that fetches the AMFI file and returns it to the frontend.
+1. Push this repo to GitHub.
+2. In Railway, create a new project from the GitHub repo.
+3. Railway auto-detects Node.js from `package.json`.
+4. Ensure the service uses the default start command:
+   - `npm start`
+5. Deploy.
+
+Railway will automatically provide `PORT`; the app uses it in `server.js`.
+
+## How NAV loading works now
+
+- **Load Live AMFI Data** calls `/api/nav` on your deployed app.
+- Server fetches `https://portal.amfiindia.com/spages/NAVAll.txt` and returns plain text.
+- If upstream AMFI is unavailable, you can still:
+  - Upload a downloaded `NAVAll.txt`
+  - Load the included sample file
